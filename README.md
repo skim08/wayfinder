@@ -57,7 +57,7 @@ The free plan covers chat and previews of most tools. The paid tools (Essay Revi
 
 We fine-tuned Llama 3.3 70B (LoRA, on Together AI) as Wayfinder's own advisor model. The final training set had 5,123 examples, including adversarial examples (prompt injection, false urgency, jailbreak attempts) and multi-turn examples where the model has to ask a clarifying question first. AI-drafted examples were checked with scripted audits for repeated filler patterns.
 
-The first training run under-trained (loss only fell from 2.17 to 1.59) on the provider's default settings, so it was retrained at LoRA rank 64 with a 10x higher learning rate.
+The first training run under-trained (loss only fell from 2.17 to 1.59). Serena traced it to the provider's default settings and retrained at LoRA rank 64 with a 10x higher learning rate.
 
 Every version was scored on a 182-question held-out test, graded by a Claude judge:
 
