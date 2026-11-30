@@ -1,0 +1,1399 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wayfinder Admin Dashboard</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, sans-serif;
+            background: linear-gradient(135deg, #0f172a 0%, #1a202c 100%);
+            color: #e2e8f0;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 40px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid rgba(251, 191, 36, 0.2);
+        }
+
+        header h1 {
+            font-size: 32px;
+            font-weight: 700;
+            color: #fbbf24;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .header-controls {
+            display: flex;
+            gap: 12px;
+            align-items: center;
+        }
+
+        .status-indicator {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px 16px;
+            background: rgba(251, 191, 36, 0.1);
+            border: 1px solid rgba(251, 191, 36, 0.3);
+            border-radius: 6px;
+            font-size: 14px;
+            color: #fbbf24;
+        }
+
+        .status-dot {
+            width: 8px;
+            height: 8px;
+            background: #10b981;
+            border-radius: 50%;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.5; }
+        }
+
+        button {
+            background: #fbbf24;
+            color: #0f172a;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 6px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 14px;
+        }
+
+        button:hover {
+            background: #f59e0b;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(251, 191, 36, 0.3);
+        }
+
+        button.secondary {
+            background: rgba(251, 191, 36, 0.2);
+            color: #fbbf24;
+            border: 1px solid rgba(251, 191, 36, 0.4);
+        }
+
+        button.secondary:hover {
+            background: rgba(251, 191, 36, 0.3);
+        }
+
+        button.warm-btn {
+            background: rgba(16, 185, 129, 0.2);
+            color: #10b981;
+            border: 1px solid rgba(16, 185, 129, 0.4);
+            padding: 6px 14px;
+            font-size: 12px;
+        }
+
+        button.warm-btn:hover {
+            background: rgba(16, 185, 129, 0.3);
+        }
+
+        .dashboard-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+            margin-bottom: 40px;
+        }
+
+        .card {
+            background: rgba(30, 41, 59, 0.8);
+            border: 1px solid rgba(251, 191, 36, 0.2);
+            border-radius: 12px;
+            padding: 24px;
+            backdrop-filter: blur(10px);
+            transition: all 0.3s ease;
+        }
+
+        .card:hover {
+            border-color: rgba(251, 191, 36, 0.4);
+            box-shadow: 0 8px 24px rgba(251, 191, 36, 0.1);
+            transform: translateY(-4px);
+        }
+
+        .card-title {
+            font-size: 14px;
+            font-weight: 600;
+            color: #94a3b8;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-bottom: 12px;
+        }
+
+        .card-value {
+            font-size: 36px;
+            font-weight: 700;
+            color: #fbbf24;
+            margin-bottom: 8px;
+        }
+
+        .card-subtitle {
+            font-size: 13px;
+            color: #64748b;
+        }
+
+        .section {
+            margin-bottom: 40px;
+        }
+
+        .section-title {
+            font-size: 20px;
+            font-weight: 700;
+            color: #fbbf24;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .section-title::before {
+            content: '';
+            width: 4px;
+            height: 24px;
+            background: linear-gradient(135deg, #fbbf24, #f59e0b);
+            border-radius: 2px;
+        }
+
+        .grid-2 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+        }
+
+        .grid-3 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+        }
+
+        .grid-4 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 20px;
+        }
+
+        .stat-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px 0;
+            border-bottom: 1px solid rgba(251, 191, 36, 0.1);
+        }
+
+        .stat-row:last-child {
+            border-bottom: none;
+        }
+
+        .stat-label {
+            font-size: 14px;
+            color: #94a3b8;
+        }
+
+        .stat-value {
+            font-size: 16px;
+            font-weight: 600;
+            color: #fbbf24;
+        }
+
+        .tag {
+            display: inline-block;
+            padding: 6px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+            margin-right: 8px;
+            margin-bottom: 8px;
+        }
+
+        .tag-gold {
+            background: rgba(251, 191, 36, 0.1);
+            color: #fbbf24;
+        }
+
+        .chart-container {
+            background: rgba(30, 41, 59, 0.8);
+            border: 1px solid rgba(251, 191, 36, 0.2);
+            border-radius: 12px;
+            padding: 24px;
+            margin-bottom: 20px;
+        }
+
+        .chart-title {
+            font-size: 16px;
+            font-weight: 600;
+            color: #fbbf24;
+            margin-bottom: 20px;
+        }
+
+        .bar-chart {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .bar-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .bar-label {
+            font-size: 13px;
+            color: #94a3b8;
+            min-width: 120px;
+        }
+
+        .bar {
+            flex: 1;
+            height: 24px;
+            background: linear-gradient(90deg, rgba(251, 191, 36, 0.2), rgba(251, 191, 36, 0.4));
+            border-radius: 4px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .bar-fill {
+            height: 100%;
+            border-radius: 4px;
+            transition: width 0.5s ease;
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
+            padding-right: 8px;
+            font-size: 12px;
+            font-weight: 600;
+            color: #0f172a;
+        }
+
+        .bar-fill.gold { background: linear-gradient(90deg, #fbbf24, #f59e0b); }
+        .bar-fill.green { background: linear-gradient(90deg, #10b981, #059669); }
+        .bar-fill.blue { background: linear-gradient(90deg, #3b82f6, #2563eb); }
+        .bar-fill.purple { background: linear-gradient(90deg, #8b5cf6, #7c3aed); }
+        .bar-fill.red { background: linear-gradient(90deg, #ef4444, #dc2626); }
+        .bar-fill.cyan { background: linear-gradient(90deg, #06b6d4, #0891b2); }
+
+        .bar-value {
+            font-size: 13px;
+            color: #94a3b8;
+            min-width: 80px;
+            text-align: right;
+        }
+
+        .table-container {
+            overflow-x: auto;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        th {
+            text-align: left;
+            padding: 12px;
+            border-bottom: 2px solid rgba(251, 191, 36, 0.3);
+            font-weight: 600;
+            color: #fbbf24;
+            font-size: 13px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        td {
+            padding: 12px;
+            border-bottom: 1px solid rgba(251, 191, 36, 0.1);
+            font-size: 14px;
+        }
+
+        tr:hover {
+            background: rgba(251, 191, 36, 0.05);
+        }
+
+        .user-badge {
+            background: rgba(251, 191, 36, 0.2);
+            color: #fbbf24;
+            padding: 6px 12px;
+            border-radius: 6px;
+            font-size: 12px;
+            font-weight: 600;
+            display: inline-block;
+        }
+
+        /* Status pill for SLM state */
+        .status-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        .status-pill.warm {
+            background: rgba(16, 185, 129, 0.15);
+            color: #10b981;
+            border: 1px solid rgba(16, 185, 129, 0.3);
+        }
+
+        .status-pill.cold {
+            background: rgba(148, 163, 184, 0.15);
+            color: #94a3b8;
+            border: 1px solid rgba(148, 163, 184, 0.3);
+        }
+
+        .status-pill.warming {
+            background: rgba(251, 191, 36, 0.15);
+            color: #fbbf24;
+            border: 1px solid rgba(251, 191, 36, 0.3);
+        }
+
+        .status-pill.error {
+            background: rgba(239, 68, 68, 0.15);
+            color: #ef4444;
+            border: 1px solid rgba(239, 68, 68, 0.3);
+        }
+
+        .status-pill.unavailable {
+            background: rgba(100, 116, 139, 0.15);
+            color: #64748b;
+            border: 1px solid rgba(100, 116, 139, 0.3);
+        }
+
+        .status-pill-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+        }
+
+        .status-pill.warm .status-pill-dot { background: #10b981; }
+        .status-pill.cold .status-pill-dot { background: #94a3b8; }
+        .status-pill.warming .status-pill-dot { background: #fbbf24; animation: pulse 1s infinite; }
+        .status-pill.error .status-pill-dot { background: #ef4444; }
+        .status-pill.unavailable .status-pill-dot { background: #64748b; }
+
+        .loading {
+            text-align: center;
+            padding: 40px;
+            color: #94a3b8;
+        }
+
+        .spinner {
+            display: inline-block;
+            width: 40px;
+            height: 40px;
+            border: 3px solid rgba(251, 191, 36, 0.2);
+            border-top-color: #fbbf24;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        .error {
+            background: rgba(239, 68, 68, 0.1);
+            border: 1px solid rgba(239, 68, 68, 0.3);
+            color: #fca5a5;
+            padding: 16px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+        }
+
+        .last-updated {
+            font-size: 12px;
+            color: #64748b;
+            text-align: right;
+            margin-top: 20px;
+        }
+
+        .mini-stat {
+            font-size: 13px;
+            color: #64748b;
+            margin-top: 4px;
+        }
+
+        @media (max-width: 768px) {
+            .dashboard-grid {
+                grid-template-columns: 1fr;
+            }
+
+            header {
+                flex-direction: column;
+                gap: 16px;
+                text-align: center;
+            }
+
+            header h1 {
+                justify-content: center;
+            }
+
+            .header-controls {
+                flex-direction: column;
+                width: 100%;
+            }
+
+            .header-controls button {
+                width: 100%;
+            }
+
+            .card-value {
+                font-size: 28px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Wayfinder Admin Dashboard</h1>
+            <div class="header-controls">
+                <div class="status-indicator">
+                    <div class="status-dot"></div>
+                    <span id="statusText">Connecting...</span>
+                </div>
+                <button class="secondary" onclick="refreshData()">Refresh Now</button>
+                <button onclick="logout()">Logout</button>
+            </div>
+        </header>
+
+        <div id="errorContainer"></div>
+
+        <div id="loadingContainer" class="loading">
+            <div class="spinner"></div>
+            <p style="margin-top: 16px;">Loading dashboard...</p>
+        </div>
+
+        <div id="dashboardContent" style="display: none;">
+
+            <!-- Overview Section -->
+            <section class="section">
+                <h2 class="section-title">Overview</h2>
+                <div class="dashboard-grid">
+                    <div class="card">
+                        <div class="card-title">Total Users</div>
+                        <div class="card-value" id="totalUsers">-</div>
+                        <div class="card-subtitle">Registered accounts</div>
+                    </div>
+                    <div class="card">
+                        <div class="card-title">Active Today</div>
+                        <div class="card-value" id="activeToday">-</div>
+                        <div class="card-subtitle">Users with activity</div>
+                    </div>
+                    <div class="card">
+                        <div class="card-title">Total Sessions</div>
+                        <div class="card-value" id="totalSessions">-</div>
+                        <div class="card-subtitle">Chat sessions created</div>
+                    </div>
+                    <div class="card">
+                        <div class="card-title">Total Messages</div>
+                        <div class="card-value" id="totalMessages">-</div>
+                        <div class="card-subtitle">Messages sent</div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- SLM Advisor & Routing Section -->
+            <section class="section">
+                <h2 class="section-title">SLM Advisor & Routing</h2>
+
+                <div class="grid-2">
+                    <!-- SLM Status Card -->
+                    <div class="chart-container">
+                        <div class="chart-title">SLM Advisor Status</div>
+                        <div style="display: flex; align-items: center; gap: 16px; margin-bottom: 20px;">
+                            <span id="slmStatusPill" class="status-pill cold">
+                                <span class="status-pill-dot"></span>
+                                <span id="slmStateText">Loading...</span>
+                            </span>
+                            <button class="warm-btn" onclick="warmUpSLM()" id="warmupBtn">Warm Up</button>
+                        </div>
+                        <div class="bar-chart">
+                            <div class="stat-row">
+                                <span class="stat-label">Warm Latency</span>
+                                <span class="stat-value" id="slmLatency">-</span>
+                            </div>
+                            <div class="stat-row">
+                                <span class="stat-label">Last Warm At</span>
+                                <span class="stat-value" id="slmLastWarm" style="font-size: 13px;">-</span>
+                            </div>
+                            <div class="stat-row">
+                                <span class="stat-label">Available</span>
+                                <span class="stat-value" id="slmAvailable">-</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Routing Breakdown -->
+                    <div class="chart-container">
+                        <div class="chart-title">Routing Tier Breakdown <span style="font-size: 12px; color: #64748b; font-weight: 400;" id="routingSince">(since deploy)</span></div>
+                        <div class="bar-chart" id="routingBars">
+                            <div style="text-align: center; color: #64748b; padding: 20px;">No routing data yet</div>
+                        </div>
+                        <div style="margin-top: 16px;">
+                            <div class="stat-row">
+                                <span class="stat-label">Total Requests</span>
+                                <span class="stat-value" id="routingTotal">0</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Conversation Memory Section -->
+            <section class="section">
+                <h2 class="section-title">Conversation Memory & Learning</h2>
+
+                <div class="grid-4">
+                    <div class="card">
+                        <div class="card-title">Memory Entries</div>
+                        <div class="card-value" id="memoryEntries">-</div>
+                        <div class="card-subtitle">Q&A pairs for RAG</div>
+                    </div>
+                    <div class="card">
+                        <div class="card-title">Memory Files</div>
+                        <div class="card-value" id="memoryFiles">-</div>
+                        <div class="card-subtitle">Daily JSONL logs</div>
+                    </div>
+                    <div class="card">
+                        <div class="card-title">Training Pairs</div>
+                        <div class="card-value" id="trainingPairs">-</div>
+                        <div class="card-subtitle">SLM fine-tune data</div>
+                    </div>
+                    <div class="card">
+                        <div class="card-title">Training Files</div>
+                        <div class="card-value" id="trainingFiles">-</div>
+                        <div class="card-subtitle">Monthly JSONL batches</div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Users Section -->
+            <section class="section">
+                <h2 class="section-title">Users</h2>
+
+                <div class="grid-2">
+                    <div class="chart-container">
+                        <div class="chart-title">Users by Plan</div>
+                        <div class="bar-chart">
+                            <div class="bar-item">
+                                <div class="bar-label">Free</div>
+                                <div class="bar" style="max-width: 400px;">
+                                    <div class="bar-fill gold" id="freePlanBar" style="width: 0%"></div>
+                                </div>
+                                <div class="bar-value" id="freeCount">-</div>
+                            </div>
+                            <div class="bar-item">
+                                <div class="bar-label">Pro ($25/mo)</div>
+                                <div class="bar" style="max-width: 400px;">
+                                    <div class="bar-fill green" id="proPlanBar" style="width: 0%"></div>
+                                </div>
+                                <div class="bar-value" id="proCount">-</div>
+                            </div>
+                            <div class="bar-item">
+                                <div class="bar-label">Elite ($50/mo)</div>
+                                <div class="bar" style="max-width: 400px;">
+                                    <div class="bar-fill purple" id="elitePlanBar" style="width: 0%"></div>
+                                </div>
+                                <div class="bar-value" id="eliteCount">-</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="chart-container">
+                        <div class="chart-title">Active Users</div>
+                        <div class="bar-chart">
+                            <div class="bar-item">
+                                <div class="bar-label">Today</div>
+                                <div class="bar" style="max-width: 400px;">
+                                    <div class="bar-fill gold" id="activeTodayBar" style="width: 0%"></div>
+                                </div>
+                                <div class="bar-value" id="activeTodayCount">-</div>
+                            </div>
+                            <div class="bar-item">
+                                <div class="bar-label">This Week</div>
+                                <div class="bar" style="max-width: 400px;">
+                                    <div class="bar-fill gold" id="activeWeekBar" style="width: 0%"></div>
+                                </div>
+                                <div class="bar-value" id="activeWeekCount">-</div>
+                            </div>
+                            <div class="bar-item">
+                                <div class="bar-label">This Month</div>
+                                <div class="bar" style="max-width: 400px;">
+                                    <div class="bar-fill gold" id="activeMonthBar" style="width: 0%"></div>
+                                </div>
+                                <div class="bar-value" id="activeMonthCount">-</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="chart-container" style="margin-top: 20px;">
+                    <div class="chart-title">Top Users by Message Count</div>
+                    <div class="table-container">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>User</th>
+                                    <th>Email</th>
+                                    <th>Messages</th>
+                                </tr>
+                            </thead>
+                            <tbody id="topUsersTable">
+                                <tr>
+                                    <td colspan="3" style="text-align: center; color: #94a3b8;">Loading...</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- All Users Section -->
+            <section class="section">
+                <h2 class="section-title">All Users</h2>
+                <div class="chart-container">
+                    <div class="chart-title">Registered Users — Joined Date &amp; Invites</div>
+                    <div class="table-container">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Name</th>
+                                    <th>Email</th>
+                                    <th>Plan</th>
+                                    <th>Joined</th>
+                                    <th>Last Login</th>
+                                    <th>Invites Sent</th>
+                                    <th>Pending</th>
+                                    <th>Redeemed</th>
+                                </tr>
+                            </thead>
+                            <tbody id="allUsersTable">
+                                <tr>
+                                    <td colspan="8" style="text-align: center; color: #94a3b8;">Loading...</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Usage Section -->
+            <section class="section">
+                <h2 class="section-title">Usage</h2>
+
+                <div class="grid-3">
+                    <div class="card">
+                        <div class="card-title">Engine Queries Today</div>
+                        <div class="card-value" id="engineQueries">-</div>
+                        <div class="card-subtitle">Engine calls</div>
+                    </div>
+                    <div class="card">
+                        <div class="card-title">Tokens Used Today</div>
+                        <div class="card-value" id="tokensTodayValue">-</div>
+                        <div class="card-subtitle">API tokens</div>
+                    </div>
+                    <div class="card">
+                        <div class="card-title">Tokens Used This Month</div>
+                        <div class="card-value" id="tokensMonthValue">-</div>
+                        <div class="card-subtitle">API tokens</div>
+                    </div>
+                </div>
+
+                <div class="chart-container" style="margin-top: 20px;">
+                    <div class="chart-title">Feedback Statistics</div>
+                    <div class="bar-chart">
+                        <div class="stat-row">
+                            <span class="stat-label">Total Feedback Entries</span>
+                            <span class="stat-value" id="totalFeedback">-</span>
+                        </div>
+                        <div class="stat-row">
+                            <span class="stat-label">Feedback Today</span>
+                            <span class="stat-value" id="feedbackToday">-</span>
+                        </div>
+                        <div class="stat-row">
+                            <span class="stat-label">Positive Ratings</span>
+                            <span class="stat-value" id="positiveRatings">-</span>
+                        </div>
+                        <div class="stat-row">
+                            <span class="stat-label">Neutral Ratings</span>
+                            <span class="stat-value" id="neutralRatings">-</span>
+                        </div>
+                        <div class="stat-row">
+                            <span class="stat-label">Negative Ratings</span>
+                            <span class="stat-value" id="negativeRatings">-</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Revenue Section -->
+            <section class="section">
+                <h2 class="section-title">Revenue</h2>
+
+                <div class="grid-2">
+                    <div class="card">
+                        <div class="card-title">Users with Stripe</div>
+                        <div class="card-value" id="stripeUsers">-</div>
+                        <div class="card-subtitle">Connected accounts</div>
+                    </div>
+                    <div class="card">
+                        <div class="card-title">Potential Monthly Revenue</div>
+                        <div class="card-value" style="color: #10b981;" id="potentialMRR">-</div>
+                        <div class="card-subtitle">Estimated MRR</div>
+                    </div>
+                </div>
+
+                <div class="chart-container" style="margin-top: 20px;">
+                    <div class="chart-title">Active Subscriptions</div>
+                    <div class="bar-chart">
+                        <div class="stat-row">
+                            <span class="stat-label">Pro Tier Users</span>
+                            <span class="stat-value" id="proTierCount">-</span>
+                        </div>
+                        <div class="stat-row">
+                            <span class="stat-label">Elite Tier Users</span>
+                            <span class="stat-value" id="eliteTierCount">-</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- VIP Management Section -->
+            <section class="section">
+                <h2 class="section-title">VIP Management</h2>
+                <div class="chart-container">
+                    <div class="chart-title">VIP Emails — Full Elite Access (no admin powers)</div>
+                    <div style="display: flex; gap: 8px; margin-bottom: 16px;">
+                        <input type="email" id="vipEmailInput" placeholder="email@example.com" style="flex:1; padding: 8px 12px; border-radius: 6px; border: 1px solid rgba(251,191,36,0.3); background: rgba(15,23,42,0.8); color: #e2e8f0; font-size: 14px;">
+                        <button onclick="addVIPEmail()" style="padding: 8px 16px;">Add VIP</button>
+                    </div>
+                    <div id="vipList" style="display: flex; flex-wrap: wrap; gap: 8px;">
+                        <span style="color: #64748b;">Loading...</span>
+                    </div>
+                    <div id="vipMessage" style="margin-top: 8px; font-size: 13px; color: #fbbf24; display: none;"></div>
+                </div>
+            </section>
+
+            <!-- Per-User Token & API Activity Section -->
+            <section class="section">
+                <h2 class="section-title">User API Activity</h2>
+                <div class="chart-container">
+                    <div class="chart-title">Token &amp; Engine Usage by User</div>
+                    <div class="table-container">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>User</th>
+                                    <th>Email</th>
+                                    <th>Plan</th>
+                                    <th>Engine Today</th>
+                                    <th>Tokens Today</th>
+                                    <th>Tokens Month</th>
+                                    <th>Msgs Today</th>
+                                    <th>Msgs Month</th>
+                                    <th>Essay Credits</th>
+                                    <th>Last Login</th>
+                                </tr>
+                            </thead>
+                            <tbody id="userActivityTable">
+                                <tr>
+                                    <td colspan="10" style="text-align: center; color: #94a3b8;">Loading...</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Intelligence Analytics Section -->
+            <section class="section">
+                <h2 class="section-title">Intelligence Analytics</h2>
+
+                <!-- Essay Review Performance -->
+                <div class="chart-container" style="margin-bottom: 16px;">
+                    <div class="chart-title">Essay Review Engine (Opus)</div>
+                    <div class="grid-4" style="margin-bottom: 16px;">
+                        <div><span class="stat-label">Total Reviews</span><br><span class="stat-value" id="intelEssayTotal">-</span></div>
+                        <div><span class="stat-label">Success Rate</span><br><span class="stat-value" id="intelEssaySuccess">-</span></div>
+                        <div><span class="stat-label">Avg Score</span><br><span class="stat-value" id="intelEssayAvgScore">-</span></div>
+                        <div><span class="stat-label">Avg Latency</span><br><span class="stat-value" id="intelEssayLatency">-</span></div>
+                    </div>
+                    <div class="grid-4" style="margin-bottom: 16px;">
+                        <div><span class="stat-label">Avg Tokens/Review</span><br><span class="stat-value" id="intelEssayTokens">-</span></div>
+                        <div><span class="stat-label">Parse Recovery</span><br><span class="stat-value" id="intelEssayParseRecovery">-</span></div>
+                        <div><span class="stat-label">Est. Cost</span><br><span class="stat-value" id="intelEssayCost">-</span></div>
+                        <div><span class="stat-label">Last Review</span><br><span class="stat-value" id="intelEssayLast" style="font-size: 14px;">-</span></div>
+                    </div>
+                    <div class="chart-title" style="font-size: 13px; margin-top: 12px;">Score Distribution</div>
+                    <div id="intelScoreDist" class="bar-chart"></div>
+                    <div id="intelEssayErrors" style="margin-top: 12px;"></div>
+                </div>
+
+                <!-- Concierge (David) Performance -->
+                <div class="chart-container" style="margin-bottom: 16px;">
+                    <div class="chart-title">David Concierge (Haiku)</div>
+                    <div class="grid-4">
+                        <div><span class="stat-label">Total Messages</span><br><span class="stat-value" id="intelConciergeTotal">-</span></div>
+                        <div><span class="stat-label">Avg Tokens/Msg</span><br><span class="stat-value" id="intelConciergeTokens">-</span></div>
+                        <div><span class="stat-label">Avg Latency</span><br><span class="stat-value" id="intelConciergeLatency">-</span></div>
+                        <div><span class="stat-label">Est. Cost</span><br><span class="stat-value" id="intelConciergeCost">-</span></div>
+                    </div>
+                </div>
+
+                <!-- Chat Pipeline Performance -->
+                <div class="chart-container">
+                    <div class="chart-title">Chat Pipeline</div>
+                    <div class="grid-4" style="margin-bottom: 16px;">
+                        <div><span class="stat-label">Total Queries</span><br><span class="stat-value" id="intelChatTotal">-</span></div>
+                        <div><span class="stat-label">RAG Hit Rate</span><br><span class="stat-value" id="intelChatRAG">-</span></div>
+                        <div><span class="stat-label">Avg Latency</span><br><span class="stat-value" id="intelChatLatency">-</span></div>
+                        <div><span class="stat-label">Engine Requests</span><br><span class="stat-value" id="intelChatEngine">-</span></div>
+                    </div>
+                    <div class="chart-title" style="font-size: 13px;">Scope Breakdown</div>
+                    <div id="intelScopeBars" class="bar-chart"></div>
+                </div>
+            </section>
+
+            <div class="last-updated">
+                Last updated: <span id="lastUpdated">-</span>
+                <br>
+                Auto-refresh every 60 seconds
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // ─── Admin Auth (JWT-based) ────────────────────────────
+        async function ensureAdmin() {
+            let token = sessionStorage.getItem('adminToken');
+            if (token) return token;
+
+            const secret = prompt('Enter admin password:');
+            if (!secret) { window.location.href = '/'; return; }
+
+            try {
+                const res = await fetch('/api/auth/admin/secret-login', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ secret })
+                });
+                const data = await res.json();
+                if (!res.ok || !data.token) {
+                    alert(data.error || 'Login failed');
+                    window.location.href = '/';
+                    return;
+                }
+                sessionStorage.setItem('adminToken', data.token);
+                return data.token;
+            } catch (err) {
+                alert('Login failed: ' + err.message);
+                window.location.href = '/';
+            }
+        }
+
+        function adminHeaders() {
+            const token = sessionStorage.getItem('adminToken') || '';
+            return { 'Authorization': 'Bearer ' + token };
+        }
+
+        // ─── API Fetch Helpers ─────────────────────────────────
+        async function fetchJSON(url) {
+            const res = await fetch(url, { headers: adminHeaders() });
+            if (res.status === 401 || res.status === 403) {
+                sessionStorage.removeItem('adminToken');
+                await ensureAdmin();
+                return null;
+            }
+            if (!res.ok) return null;
+            return res.json();
+        }
+
+        async function fetchStats() {
+            return fetchJSON('/api/admin/stats');
+        }
+
+        async function fetchRouting() {
+            return fetchJSON('/api/admin/routing-stats');
+        }
+
+        async function fetchMemory() {
+            return fetchJSON('/api/admin/memory-stats');
+        }
+
+        // ─── Formatting ───────────────────────────────────────
+        function formatNumber(num) {
+            if (num === null || num === undefined) return '-';
+            if (num >= 1000000) return (num / 1000000).toFixed(1) + 'M';
+            if (num >= 1000) return (num / 1000).toFixed(1) + 'K';
+            return num.toLocaleString();
+        }
+
+        function timeAgo(isoStr) {
+            if (!isoStr) return '-';
+            const diff = Date.now() - new Date(isoStr).getTime();
+            const mins = Math.floor(diff / 60000);
+            if (mins < 1) return 'just now';
+            if (mins < 60) return mins + 'm ago';
+            const hrs = Math.floor(mins / 60);
+            if (hrs < 24) return hrs + 'h ago';
+            return Math.floor(hrs / 24) + 'd ago';
+        }
+
+        // ─── Routing Tier Config ──────────────────────────────
+        const tierConfig = {
+            haiku_intake:    { label: 'Welcome Desk (Haiku)', color: 'blue',   order: 1 },
+            slm:             { label: 'SLM Advisor',          color: 'green',  order: 2 },
+            standard:        { label: 'Haiku Standard',       color: 'cyan',   order: 3 },
+            claude_fallback: { label: 'API Fallback',          color: 'purple', order: 4 },
+            engine:          { label: 'Head Consultant',     color: 'gold',   order: 5 },
+        };
+
+        // ─── Update Dashboard ─────────────────────────────────
+        function updateStats(data) {
+            if (!data) return;
+
+            // Overview
+            document.getElementById('totalUsers').textContent = formatNumber(data.overview.totalUsers);
+            document.getElementById('totalSessions').textContent = formatNumber(data.overview.totalSessions);
+            document.getElementById('totalMessages').textContent = formatNumber(data.overview.totalMessages);
+            document.getElementById('activeToday').textContent = formatNumber(data.users.activeToday);
+
+            // Users by plan
+            const maxPlan = Math.max(data.users.byPlan.free, data.users.byPlan.pro, data.users.byPlan.elite, 1);
+            document.getElementById('freeCount').textContent = data.users.byPlan.free;
+            document.getElementById('proCount').textContent = data.users.byPlan.pro;
+            document.getElementById('eliteCount').textContent = data.users.byPlan.elite;
+            document.getElementById('freePlanBar').style.width = (data.users.byPlan.free / maxPlan * 100) + '%';
+            document.getElementById('proPlanBar').style.width = (data.users.byPlan.pro / maxPlan * 100) + '%';
+            document.getElementById('elitePlanBar').style.width = (data.users.byPlan.elite / maxPlan * 100) + '%';
+
+            // Active users
+            const maxActive = Math.max(data.users.activeToday, data.users.activeThisWeek, data.users.activeThisMonth, 1);
+            document.getElementById('activeTodayCount').textContent = data.users.activeToday;
+            document.getElementById('activeWeekCount').textContent = data.users.activeThisWeek;
+            document.getElementById('activeMonthCount').textContent = data.users.activeThisMonth;
+            document.getElementById('activeTodayBar').style.width = (data.users.activeToday / maxActive * 100) + '%';
+            document.getElementById('activeWeekBar').style.width = (data.users.activeThisWeek / maxActive * 100) + '%';
+            document.getElementById('activeMonthBar').style.width = (data.users.activeThisMonth / maxActive * 100) + '%';
+
+            // Top users
+            const topUsersHtml = data.users.topUsersByMessages.length > 0
+                ? data.users.topUsersByMessages.map(u => `
+                    <tr>
+                        <td><strong>${u.name || 'Unknown'}</strong></td>
+                        <td>${u.email}</td>
+                        <td><span class="user-badge">${u.messageCount} messages</span></td>
+                    </tr>
+                `).join('')
+                : '<tr><td colspan="3" style="text-align: center; color: #94a3b8;">No users yet</td></tr>';
+            document.getElementById('topUsersTable').innerHTML = topUsersHtml;
+
+            // All users table
+            const planColors = { free: '#94a3b8', pro: '#10b981', elite: '#8b5cf6' };
+            const planNames = { free: 'Explorer', pro: 'Coach', elite: 'Consultant' };
+            const allUsersHtml = (data.users.allUsers || []).length > 0
+                ? data.users.allUsers.map(u => {
+                    const joined = u.createdAt ? new Date(u.createdAt).toLocaleDateString() : '—';
+                    const lastLogin = u.lastLogin ? new Date(u.lastLogin).toLocaleDateString() : '—';
+                    const planColor = planColors[u.plan] || '#94a3b8';
+                    const planName = planNames[u.plan] || u.plan;
+                    return `<tr>
+                        <td><strong>${u.name}</strong></td>
+                        <td>${u.email}</td>
+                        <td><span style="color:${planColor};font-weight:600;">${planName}</span></td>
+                        <td>${joined}</td>
+                        <td>${lastLogin}</td>
+                        <td>${u.invitesSent}</td>
+                        <td>${u.invitesPending}</td>
+                        <td>${u.invitesRedeemed}</td>
+                    </tr>`;
+                }).join('')
+                : '<tr><td colspan="8" style="text-align: center; color: #94a3b8;">No users yet</td></tr>';
+            document.getElementById('allUsersTable').innerHTML = allUsersHtml;
+
+            // Usage
+            document.getElementById('engineQueries').textContent = formatNumber(data.usage.engineQueriesToday);
+            document.getElementById('tokensTodayValue').textContent = formatNumber(data.usage.tokenUsageToday);
+            document.getElementById('tokensMonthValue').textContent = formatNumber(data.usage.tokenUsageMonth);
+            document.getElementById('totalFeedback').textContent = formatNumber(data.usage.totalFeedback);
+            document.getElementById('feedbackToday').textContent = formatNumber(data.usage.feedbackToday);
+            document.getElementById('positiveRatings').textContent = formatNumber(data.usage.feedbackRating.positive);
+            document.getElementById('neutralRatings').textContent = formatNumber(data.usage.feedbackRating.neutral);
+            document.getElementById('negativeRatings').textContent = formatNumber(data.usage.feedbackRating.negative);
+
+            // Revenue
+            document.getElementById('stripeUsers').textContent = formatNumber(data.revenue.usersWithStripe);
+            document.getElementById('proTierCount').textContent = formatNumber(data.revenue.proUsers);
+            document.getElementById('eliteTierCount').textContent = formatNumber(data.revenue.eliteUsers);
+            document.getElementById('potentialMRR').textContent = '$' + formatNumber(data.revenue.potentialMRR);
+
+            // Timestamp
+            document.getElementById('lastUpdated').textContent = new Date(data.timestamp).toLocaleTimeString();
+        }
+
+        function updateRouting(data) {
+            if (!data) return;
+
+            // SLM Status
+            const slm = data.slm || {};
+            const state = slm.state || 'unavailable';
+            const pill = document.getElementById('slmStatusPill');
+            pill.className = 'status-pill ' + (state === 'warm' ? 'warm' : state === 'warming' ? 'warming' : state === 'error' ? 'error' : slm.available ? 'cold' : 'unavailable');
+            document.getElementById('slmStateText').textContent = slm.available ? state.toUpperCase() : 'UNAVAILABLE';
+            document.getElementById('slmLatency').textContent = slm.warmLatencyMs ? slm.warmLatencyMs + 'ms' : '-';
+            document.getElementById('slmLastWarm').textContent = slm.lastWarmAt ? timeAgo(slm.lastWarmAt) : 'Never';
+            document.getElementById('slmAvailable').textContent = slm.available ? 'Yes' : 'No';
+
+            // Routing bars
+            const routing = data.routing || {};
+            const breakdown = routing.breakdown || {};
+            document.getElementById('routingTotal').textContent = formatNumber(routing.total);
+
+            const entries = Object.entries(breakdown)
+                .sort((a, b) => {
+                    const oa = (tierConfig[a[0]] || {}).order || 99;
+                    const ob = (tierConfig[b[0]] || {}).order || 99;
+                    return oa - ob;
+                });
+
+            if (entries.length === 0) {
+                document.getElementById('routingBars').innerHTML = '<div style="text-align: center; color: #64748b; padding: 20px;">No routing data yet — data accumulates after deploy</div>';
+                return;
+            }
+
+            const maxCount = Math.max(...entries.map(([, v]) => v.count), 1);
+            const barsHtml = entries.map(([mode, info]) => {
+                const cfg = tierConfig[mode] || { label: mode, color: 'gold', order: 99 };
+                const pct = info.pct || 0;
+                const width = Math.max((info.count / maxCount) * 100, 2);
+                return `
+                    <div class="bar-item">
+                        <div class="bar-label">${cfg.label}</div>
+                        <div class="bar" style="max-width: 400px;">
+                            <div class="bar-fill ${cfg.color}" style="width: ${width}%"></div>
+                        </div>
+                        <div class="bar-value">${info.count} (${pct}%)</div>
+                    </div>
+                `;
+            }).join('');
+            document.getElementById('routingBars').innerHTML = barsHtml;
+        }
+
+        function updateMemory(data) {
+            if (!data) return;
+            document.getElementById('memoryEntries').textContent = formatNumber(data.memory?.entries || 0);
+            document.getElementById('memoryFiles').textContent = formatNumber(data.memory?.files || 0);
+            document.getElementById('trainingPairs').textContent = formatNumber(data.training?.pairs || 0);
+            document.getElementById('trainingFiles').textContent = formatNumber(data.training?.files || 0);
+        }
+
+        // ─── SLM Warm-Up Button ───────────────────────────────
+        async function warmUpSLM() {
+            const btn = document.getElementById('warmupBtn');
+            btn.textContent = 'Warming...';
+            btn.disabled = true;
+            try {
+                const res = await fetch('/api/admin/slm-warmup', {
+                    method: 'POST',
+                    headers: adminHeaders()
+                });
+                const data = await res.json();
+                if (data.success) {
+                    btn.textContent = 'Warm! (' + data.latencyMs + 'ms)';
+                    setTimeout(() => refreshRouting(), 1000);
+                } else {
+                    btn.textContent = 'Failed';
+                }
+            } catch (err) {
+                btn.textContent = 'Error';
+            }
+            setTimeout(() => {
+                btn.textContent = 'Warm Up';
+                btn.disabled = false;
+            }, 5000);
+        }
+
+        // ─── Error Handling ───────────────────────────────────
+        function showError(message) {
+            document.getElementById('errorContainer').innerHTML = `<div class="error">${message}</div>`;
+            document.getElementById('loadingContainer').style.display = 'none';
+            document.getElementById('dashboardContent').style.display = 'block';
+        }
+
+        // ─── Refresh Logic ────────────────────────────────────
+        async function refreshRouting() {
+            const [routing, memory] = await Promise.all([fetchRouting(), fetchMemory()]);
+            updateRouting(routing);
+            updateMemory(memory);
+        }
+
+        async function refreshData() {
+            document.getElementById('statusText').textContent = 'Refreshing...';
+            try {
+                const [stats, routing, memory] = await Promise.all([
+                    fetchStats(), fetchRouting(), fetchMemory()
+                ]);
+
+                if (!stats) {
+                    showError('Failed to load dashboard data. Check your admin credentials.');
+                    return;
+                }
+
+                updateStats(stats);
+                updateRouting(routing);
+                updateMemory(memory);
+
+                // Load VIP list, user activity, and intelligence analytics (non-blocking)
+                loadVIPList();
+                loadUserActivity();
+                loadIntelligenceAnalytics();
+
+                document.getElementById('loadingContainer').style.display = 'none';
+                document.getElementById('dashboardContent').style.display = 'block';
+                document.getElementById('statusText').textContent = 'Live';
+            } catch (err) {
+                console.error('Dashboard refresh error:', err);
+                showError('Error loading data: ' + err.message);
+            }
+        }
+
+        function logout() {
+            sessionStorage.removeItem('adminToken');
+            window.location.href = '/';
+        }
+
+        // ─── VIP Management ──────────────────────────────────
+        async function loadVIPList() {
+            try {
+                const data = await fetchJSON('/api/admin/vip');
+                if (!data) return;
+                renderVIPList(data.vipEmails || []);
+            } catch (err) {
+                console.error('VIP load error:', err);
+            }
+        }
+
+        function renderVIPList(emails) {
+            const container = document.getElementById('vipList');
+            if (emails.length === 0) {
+                container.innerHTML = '<span style="color: #64748b;">No VIP emails configured</span>';
+                return;
+            }
+            container.innerHTML = emails.map(email => `
+                <span style="display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px; background: rgba(139, 92, 246, 0.15); border: 1px solid rgba(139, 92, 246, 0.3); border-radius: 20px; font-size: 13px; color: #c4b5fd;">
+                    ${email}
+                    <button onclick="removeVIPEmail('${email}')" style="background: none; border: none; color: #ef4444; cursor: pointer; padding: 0 2px; font-size: 16px; font-weight: bold; box-shadow: none; transform: none;" title="Remove">&times;</button>
+                </span>
+            `).join('');
+        }
+
+        async function addVIPEmail() {
+            const input = document.getElementById('vipEmailInput');
+            const email = input.value.trim();
+            if (!email || !email.includes('@')) {
+                showVIPMessage('Enter a valid email address', true);
+                return;
+            }
+            try {
+                const res = await fetch('/api/admin/vip', {
+                    method: 'POST',
+                    headers: { ...adminHeaders(), 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ email })
+                });
+                const data = await res.json();
+                if (data.success) {
+                    renderVIPList(data.vipEmails);
+                    input.value = '';
+                    showVIPMessage(data.added ? `Added ${email} as VIP` : `${email} is already a VIP`);
+                }
+            } catch (err) {
+                showVIPMessage('Failed to add VIP: ' + err.message, true);
+            }
+        }
+
+        async function removeVIPEmail(email) {
+            try {
+                const res = await fetch('/api/admin/vip', {
+                    method: 'DELETE',
+                    headers: { ...adminHeaders(), 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ email })
+                });
+                const data = await res.json();
+                if (data.success) {
+                    renderVIPList(data.vipEmails);
+                    showVIPMessage(data.removed ? `Removed ${email}` : `${email} was not in VIP list`);
+                }
+            } catch (err) {
+                showVIPMessage('Failed to remove VIP: ' + err.message, true);
+            }
+        }
+
+        function showVIPMessage(msg, isError = false) {
+            const el = document.getElementById('vipMessage');
+            el.textContent = msg;
+            el.style.display = 'block';
+            el.style.color = isError ? '#ef4444' : '#fbbf24';
+            setTimeout(() => { el.style.display = 'none'; }, 4000);
+        }
+
+        // ─── User Activity ────────────────────────────────────
+        async function loadUserActivity() {
+            try {
+                const data = await fetchJSON('/api/admin/user-activity');
+                if (!data) return;
+                renderUserActivity(data.activity || []);
+            } catch (err) {
+                console.error('User activity load error:', err);
+            }
+        }
+
+        function renderUserActivity(activity) {
+            const table = document.getElementById('userActivityTable');
+            const planColors = { free: '#94a3b8', pro: '#10b981', elite: '#8b5cf6' };
+            const planNames = { free: 'Explorer', pro: 'Coach', elite: 'Consultant' };
+
+            if (activity.length === 0) {
+                table.innerHTML = '<tr><td colspan="10" style="text-align: center; color: #94a3b8;">No user activity</td></tr>';
+                return;
+            }
+
+            table.innerHTML = activity.map(u => {
+                const planColor = planColors[u.plan] || '#94a3b8';
+                const planName = planNames[u.plan] || u.plan;
+                const lastLogin = u.lastLogin ? new Date(u.lastLogin).toLocaleDateString() : '—';
+                return `<tr>
+                    <td><strong>${u.name}</strong></td>
+                    <td>${u.email}</td>
+                    <td><span style="color:${planColor};font-weight:600;">${planName}</span></td>
+                    <td>${u.engineUsesToday}</td>
+                    <td>${formatNumber(u.tokensUsedToday)}</td>
+                    <td>${formatNumber(u.tokensUsedMonth)}</td>
+                    <td>${u.messagesUsedToday}</td>
+                    <td>${u.messagesUsedMonth}</td>
+                    <td>${u.essayCreditsRemaining}</td>
+                    <td>${lastLogin}</td>
+                </tr>`;
+            }).join('');
+        }
+
+        // ─── Intelligence Analytics ──────────────────────────────
+        async function loadIntelligenceAnalytics() {
+            try {
+                const data = await fetchJSON('/api/admin/intelligence-analytics');
+                if (!data || !data.analytics) return;
+                renderIntelligenceAnalytics(data.analytics);
+            } catch (err) {
+                console.error('Intelligence analytics load error:', err);
+            }
+        }
+
+        function renderIntelligenceAnalytics(a) {
+            // Essay review stats
+            const e = a.essay || {};
+            document.getElementById('intelEssayTotal').textContent = formatNumber(e.totalReviews || 0);
+            document.getElementById('intelEssaySuccess').textContent = (e.successRate || 0) + '%';
+            document.getElementById('intelEssayAvgScore').textContent = e.avgScore || '-';
+            document.getElementById('intelEssayLatency').textContent = e.avgLatencyMs ? (e.avgLatencyMs / 1000).toFixed(1) + 's' : '-';
+            document.getElementById('intelEssayTokens').textContent = formatNumber(e.avgTokensPerReview || 0);
+            document.getElementById('intelEssayParseRecovery').textContent = (e.parseRecoveryRate || 0) + '%';
+            document.getElementById('intelEssayCost').textContent = a.costEstimates?.essayCostEstimate || '$0.00';
+            document.getElementById('intelEssayLast').textContent = e.lastReviewAt ? timeAgo(e.lastReviewAt) : 'Never';
+
+            // Score distribution bars
+            const dist = e.scoreDistribution || {};
+            const maxScore = Math.max(...Object.values(dist), 1);
+            const scoreColors = { 1: 'red', 2: 'red', 3: 'red', 4: 'purple', 5: 'purple', 6: 'blue', 7: 'blue', 8: 'green', 9: 'gold', 10: 'gold' };
+            const scoreBars = Object.entries(dist).map(([score, count]) => {
+                const width = Math.max((count / maxScore) * 100, count > 0 ? 4 : 0);
+                return `<div class="bar-item">
+                    <div class="bar-label" style="min-width: 40px;">Score ${score}</div>
+                    <div class="bar" style="max-width: 300px;">
+                        <div class="bar-fill ${scoreColors[score] || 'gold'}" style="width: ${width}%"></div>
+                    </div>
+                    <div class="bar-value">${count}</div>
+                </div>`;
+            }).join('');
+            document.getElementById('intelScoreDist').innerHTML = scoreBars || '<div style="color: #64748b; padding: 8px;">No reviews yet</div>';
+
+            // Recent errors
+            const errors = e.recentErrors || [];
+            if (errors.length > 0) {
+                document.getElementById('intelEssayErrors').innerHTML = `
+                    <div class="chart-title" style="font-size: 13px; color: #ef4444;">Recent Errors (${errors.length})</div>
+                    ${errors.slice(-5).map(err => `<div style="font-size: 12px; color: #94a3b8; padding: 4px 0; border-bottom: 1px solid rgba(255,255,255,0.05);">
+                        <span style="color: #64748b;">${timeAgo(err.timestamp)}</span> &mdash; ${err.essayType}: ${err.error || 'Unknown'}
+                    </div>`).join('')}`;
+            } else {
+                document.getElementById('intelEssayErrors').innerHTML = '';
+            }
+
+            // Concierge stats
+            const c = a.concierge || {};
+            document.getElementById('intelConciergeTotal').textContent = formatNumber(c.totalMessages || 0);
+            document.getElementById('intelConciergeTokens').textContent = formatNumber(c.avgTokensPerMessage || 0);
+            document.getElementById('intelConciergeLatency').textContent = c.avgLatencyMs ? c.avgLatencyMs + 'ms' : '-';
+            document.getElementById('intelConciergeCost').textContent = a.costEstimates?.conciergeCostEstimate || '$0.00';
+
+            // Chat pipeline stats
+            const ch = a.chat || {};
+            document.getElementById('intelChatTotal').textContent = formatNumber(ch.totalQueries || 0);
+            document.getElementById('intelChatRAG').textContent = (ch.ragHitRate || 0) + '%';
+            document.getElementById('intelChatLatency').textContent = ch.avgLatencyMs ? (ch.avgLatencyMs / 1000).toFixed(1) + 's' : '-';
+            document.getElementById('intelChatEngine').textContent = formatNumber(ch.engineUsage?.requested || 0);
+
+            // Scope breakdown bars
+            const scope = ch.scopeBreakdown || {};
+            const scopeTotal = Object.values(scope).reduce((s, v) => s + v, 0) || 1;
+            const scopeColors = { in_scope: 'green', adjacent: 'blue', out_of_scope: 'red' };
+            const scopeLabels = { in_scope: 'In Scope', adjacent: 'Adjacent', out_of_scope: 'Out of Scope' };
+            const scopeBars = Object.entries(scope).map(([label, count]) => {
+                const pct = Math.round(count / scopeTotal * 100);
+                const width = Math.max((count / scopeTotal) * 100, count > 0 ? 4 : 0);
+                return `<div class="bar-item">
+                    <div class="bar-label" style="min-width: 100px;">${scopeLabels[label] || label}</div>
+                    <div class="bar" style="max-width: 300px;">
+                        <div class="bar-fill ${scopeColors[label] || 'gold'}" style="width: ${width}%"></div>
+                    </div>
+                    <div class="bar-value">${count} (${pct}%)</div>
+                </div>`;
+            }).join('');
+            document.getElementById('intelScopeBars').innerHTML = scopeBars || '<div style="color: #64748b; padding: 8px;">No data yet</div>';
+        }
+
+        // ─── Initialize ───────────────────────────────────────
+        (async () => {
+            const token = await ensureAdmin();
+            if (!token) return;
+            await refreshData();
+            // Auto-refresh every 60 seconds
+            setInterval(refreshData, 60000);
+        })();
+    </script>
+</body>
+</html>

@@ -1,0 +1,222 @@
+{
+  "lastRun": "2026-05-01T05:08:00Z",
+  "totalRuns": 26,
+  "totalInsightsCaptured": 134,
+  "currentModule": "volunteer",
+  "phase": "volunteer",
+  "nextRunPlan": "STAY ON VOLUNTEER PHASE — now 28/247 = 11.3% harvested (was 25/247, +3 entries this run yielding 3 new field-notes; Mary's Place SKIPPED because YAP insights from 2026-04-30 already cover the strong angle and the public /volunteer page is a navigation shell). HIGHEST-VALUE PATTERNS THIS RUN: (1) NEW UMBRELLA-INSIGHT CANDIDATE 'food-worker-card pattern is SHELTER-KITCHEN-only, NOT food-bank' — Renewal Food Bank confirms no food-worker-card requirement for sort/pack/donation-receiving roles; this REFINES (does not contradict) the run-25 umbrella insight. The UMBRELLA SHOULD READ: 'WA *meal-prep shelter kitchens* (Mary's Place, FareStart, Loaves & Fishes Tacoma, Compass Housing) ALL require a current WA Food Worker Card from foodworkercard.wa.gov ($10 online, ~1hr); WA *food banks* (Renewal, Northwest Harvest, Second Harvest INW, Thurston County FB) DO NOT — they sort/pack sealed goods.' Worth writing as a single umbrella once we hit 30 WA-volunteer entries (1 more run after this). (2) NEW PATTERN 'AGE-FLOOR LADDER' worth surfacing as either an umbrella insight OR a per-entry minAge field. Observed ladder so far: KidVantage 12+ (1:1 if 12-13) → Sophia Way Donation Center 10-15 with parent → Greentrike/Mary's Place/Hopelink/Renewal 14+ → LifeWire 18+ for direct work. A 'minAge ladder' visualization on the Volunteer browse UI would be the single most-useful filter for parents of middle-schoolers — currently the ageMin field exists in the JSON but isn't surfaced as a sortable column. DATA-QUALITY TODO: re-audit ageMin fields on Mary's Place (currently 14, page suggests YAP+kids' programs may have a different age floor), Sophia Way (kitchen 16+ vs donation 10+), and KidVantage (currently 14 in our JSON — should be 12). (3) NEW PATTERN 'NO-APPLICATION WALK-UP CALENDAR' (KidVantage) vs 'APPLICATION + ORIENTATION GATE' (Mary's Place, Greentrike, Sophia Way) vs 'TRAINING-CREDENTIAL GATE' (LifeWire DV101) — three distinct onboarding velocities. Worth a 'volunteerOnboarding: walkup|application|training' field on entries so parents can filter by 'I have one Saturday' vs 'I want to plan 6 weeks ahead.' (4) NEW PATTERN 'EMPLOYER VOLUNTEER-HOUR MATCH' (KidVantage flags it; likely applies broadly) — most WA white-collar employers (MSFT, Amazon, Boeing, Costco) do 1:1 hour→$ match. Could be a single corpus-wide tip in the static 'what-ao-looks-for' or 'scholarship-linked-service' section, since it converts service hours into measurable financial impact for college essays. NEXT-RUN PRIORITIES (still WA-first): (a) FareStart Junior Volunteer (Seattle) — confirms food-worker-card pattern at meal-prep + adds youth-track detail. (b) Vanessa Behan Crisis Nursery Spokane — childcare volunteer is a rare role; expect strict background + age requirements; will round out Spokane coverage past Mobius. (c) Seattle Aquarium Youth Ocean Advocates (YOA) — application-deadline + cohort-size data needed (we lack specific dates); also crosses into the museum/aquarium presale cluster. (d) Mary Bridge Children's Hospital Volunteer (Tacoma) — extends the hospital junior-volunteer pattern into S. Sound; expected to mirror Seattle Children's Hospital (50-100hr min, spring application). (e) The Olympia Free Clinic — Spanish-interpreter role is the rare 'language-skills-monetized' college essay angle. STRATEGIC: by next run we'll be at 31/247. ONCE WE HIT 30 (i.e. AFTER NEXT RUN), commit the 4 umbrella/pattern insights queued above (food-worker-card refinement, age-floor ladder, onboarding-velocity tag, employer-match) as either: (i) static section additions in volunteer-insights.json sections beyond field-notes, OR (ii) new schema fields on volunteer-opportunities.json + a one-off backfill pass. DATA-QUALITY FLAGS (carry forward from run 25, still UNFIXED): 5 WA volunteer entries have location.state=null (Greentrike, Mobius, Sophia Way, Renewal, LifeWire). Should be 'WA'. KidVantage ageMin field is currently 14 in JSON but actually 12 on their site — fix in same backfill pass. RACE-AWARE: INTERNAL_TASK_TOKEN still absent from env — this run again falls back to direct git-push pattern (single small commit at :08 boundary, no concurrent writers expected). Patch 27 grinder-write CAS hardening would let us upgrade if Dan provisions the token.",
+  "harvestedKeys": {
+    "esms": [
+      "pacific science center camps for curious minds__pacific science center",
+      "museum of flight ace (aerospace camp experience)__museum of flight",
+      "digipen open world summer workshops (ages 5-12)__digipen institute of technology",
+      "seattle mesa (mathematics, engineering, science achievement)__university of washington / seattle mesa",
+      "uw engineering discovery days__university of washington college of engineering",
+      "lakeside educational enrichment program (leep)__lakeside school",
+      "uw youth & teen programs__university of washington",
+      "id tech camps at uw seattle__id tech",
+      "robinson center saturday enrichment program__uw robinson center for young scholars",
+      "kidsquest children's museum summer camps__kidsquest children's museum",
+      "burke museum summer camps (dino trackers & paleo discovery)__burke museum of natural history and culture (uw)",
+      "ymca camp orkila overnight summer camp__ymca of greater seattle",
+      "lavner camps at university of washington__lavner education",
+      "studio coyote summer workshops__coyote central",
+      "seattle children's theatre drama school summer camps__seattle children's theatre",
+      "music works northwest summer music camps__music works northwest",
+      "seattle public schools expanded learning summer__seattle public schools",
+      "camp sealth overnight & day camp__camp fire central puget sound",
+      "kidimu summer camps (kids discovery museum)__kids discovery museum (kidimu)",
+      "point defiance zoo & aquarium summer camps__point defiance zoo & aquarium",
+      "whatcom family ymca summer day camps__whatcom family ymca",
+      "camp korey (chronic illness camp, wa)__camp korey (seriousfun children's network)",
+      "destination science summer camps — seattle__destination science",
+      "launch learning summer program__launch learning",
+      "uw k-12 engineering outreach programs__university of washington college of engineering",
+      "city of vancouver parks & recreation summer day camps__city of vancouver parks, recreation & cultural services",
+      "music center of the northwest summer music camps__music center of the northwest",
+      "washington mesa college prep program__university of washington office of minority affairs",
+      "camp galileo bellevue (steam day camp)__galileo learning",
+      "islandwood outdoor summer day camps__islandwood",
+      "seattle aquarium marine summer camp__seattle aquarium",
+      "washington aerospace scholars (was)__museum of flight & nasa",
+      "uw step (students exploring pharmacy)__university of washington school of pharmacy",
+      "seattle university ai for equity pre-college program__seattle university",
+      "uw engineering academy__university of washington college of engineering",
+      "digipen wanic summer programs__digipen institute of technology / wanic",
+      "lakeside summer institute: ai & machine learning__lakeside school",
+      "acap seattle residency week__accounting career awareness program seattle",
+      "uw center for neurotechnology ysp-reach__university of washington center for neurotechnology",
+      "uw materials science camp for high schoolers__university of washington",
+      "uw changemakers in computing (cic)__university of washington paul g. allen school",
+      "museum of flight aeronautical explorations__museum of flight",
+      "seattle university summer business institute__seattle university",
+      "summer@cornish art & design intensive__cornish college of the arts / seattle university",
+      "uw youth & teen engineering challenges__university of washington",
+      "digipen academy pre-college summer programs__digipen institute of technology"
+    ],
+    "k12": [
+      "530039000060",
+      "530039000078",
+      "530423003432",
+      "530771001239",
+      "530771001171"
+    ],
+    "volunteer": [
+      "hospital junior volunteer program__most major hospitals",
+      "american red cross volunteer__american red cross",
+      "special olympics volunteer / unified partner__special olympics",
+      "ronald mcdonald house charities volunteer__rmhc",
+      "crisis text line__crisis text line",
+      "washington trails association volunteer trail work parties__washington trails association (wta)",
+      "hopelink volunteer (eastside / north & east king county)__hopelink",
+      "eastside friends of seniors volunteer__eastside friends of seniors (efs)",
+      "habitat for humanity (build sites + restore)__none",
+      "international rescue committee (irc) youth volunteer__none",
+      "seattle humane — humane teen club & high school service shifts__none",
+      "mary's place (family shelters, wa)__none",
+      "seattle aquarium youth ocean advocates (yoa)__none",
+      "tacoma rescue mission volunteer (kitchen, mentoring, high impact)__none",
+      "seattle children's hospital junior volunteer__seattle children's hospital",
+      "northwest harvest volunteer__northwest harvest",
+      "woodland park zoo junior zookeeper / teen volunteer__woodland park zoo",
+      "farestart volunteer (kitchen, events, job-skills support)__none",
+      "kcls teen volunteer program (tvp) & teen advisory boards__none",
+      "treehouse for kids — volunteer & treehouse store__treehouse",
+      "second harvest inland northwest volunteer (sort, pack, teaching kitchen)__second harvest inland northwest",
+      "reading partners__reading partners",
+      "greentrike / children's museum of tacoma volunteer__greentrike (children's museum of tacoma + jblm)",
+      "mobius discovery center volunteer (spokane)__mobius discovery center",
+      "the sophia way volunteer (bellevue / eastside women's shelters)__the sophia way",
+      "renewal food bank volunteer (bellevue / east king county)__renewal food bank",
+      "lifewire volunteer (eastside domestic violence services)__lifewire",
+      "kidvantage volunteer (formerly eastside baby corner)__kidvantage"
+    ]
+  },
+  "lastRunPhase": "volunteer",
+  "dataQualityFlags": [
+    {
+      "id": "aggregator-urls-2026-04-27",
+      "flaggedDate": "2026-04-27",
+      "description": "WA K-8 entries with _source pointing to parentmap.com aggregator listings rather than canonical provider sites. Replace with the operator URL during a future cleanup pass.",
+      "affectedEntries": [
+        "Camp Tech Revolution — Seattle (Camp Tech Revolution)",
+        "PacSci Camps for Curious Minds (Multiple Locations) (Pacific Science Center)"
+      ]
+    },
+    {
+      "id": "su-ai4equity-cost-mismatch-2026-04-28",
+      "flaggedDate": "2026-04-28",
+      "description": "programs.json entry 'Seattle University AI for Equity Pre-College Program' lists cost.display as 'Free (merit scholarships available)' and cost.amount as 0. Actual page lists Cost of Attendance $1,500 + $50 nonrefundable deposit (scholarships available, not a free program). FIX: update-array-items op on programs.json — set cost = { amount:1500, type:'paid', display:'$1,500 + $50 nonrefundable deposit (scholarships available)' } matched by name+provider.",
+      "affectedEntries": [
+        "Seattle University AI for Equity Pre-College Program (Seattle University)"
+      ]
+    },
+    {
+      "id": "lakeside-2026-aid-exhausted",
+      "flaggedDate": "2026-04-30",
+      "description": "Lakeside Summer Institute HS courses page explicitly states 'Financial aid funds for Summer 2026 are no longer available. We are unable to consider new financial aid applications at this time.' Wayfinder entries currently say 'financial aid available' — misleading for parents browsing in May-Aug 2026. FIX: update-array-items op on programs.json — set cost.aidStatus='2026: exhausted; 2027 cycle reopens with new pool' or append warning to scheduleNotes. Affects all Lakeside Summer Institute course entries (AI & ML + Science + others).",
+      "affectedEntries": [
+        "Lakeside Summer Institute: AI & Machine Learning (Lakeside School)",
+        "Lakeside Summer Institute: Science Courses (Lakeside School)"
+      ]
+    },
+    {
+      "id": "digipen-wanic-eligibility-narrow-2026-04-30",
+      "flaggedDate": "2026-04-30",
+      "description": "DigiPen WANIC Summer Programs is open ONLY to students in 7 Northeast King County districts (Bellevue, Issaquah, Lake Washington, Mercer Island, Northshore, Riverview, Snoqualmie Valley). Programs.json entry shows location.state='WA' which implies all-WA eligibility — misleading. Out-of-consortium families (Seattle SPS, Shoreline, Highline, Federal Way, etc.) are STRICTLY excluded with 'no exceptions'. FIX: add eligibility.districtRestriction field or prepend a warning to scheduleNotes flagging the consortium-only restriction.",
+      "affectedEntries": [
+        "DigiPen WANIC Summer Programs (DigiPen Institute of Technology / WANIC)"
+      ]
+    },
+    {
+      "id": "uw-cnt-ysp-reach-suspended-2026-04-30",
+      "flaggedDate": "2026-04-30",
+      "description": "BOTH 'UW Center for Neurotechnology YSP-REACH' (UW Center for Neurotechnology) AND duplicate 'UW Center for Neurotechnology Summer Research (YSP-REACH)' (University of Washington) entries in programs.json show deadline=2026-05-01 but the source page (https://centerforneurotech.uw.edu/content/young-scholars-program) explicitly states 'Unfortunately, the YSP-REACH program will not be held during the summer of 2026.' Wayfinder is currently misleading parents. FIX OPTIONS: (a) update-array-items op to set deadline=null and prepend warning to scheduleNotes 'SUSPENDED for 2026 - next cycle pending; neurodiverse students may apply to UW CNT Neuroscience for Neurodiverse Learners summer program instead'; OR (b) remove both entries until 2027 cycle confirmed. Also: programs.json contains a duplicate (the two entries above are the same program with different naming) — dedupe needed.",
+      "affectedEntries": [
+        "UW Center for Neurotechnology YSP-REACH (University of Washington Center for Neurotechnology)",
+        "UW Center for Neurotechnology Summer Research (YSP-REACH) (University of Washington)"
+      ]
+    },
+    {
+      "id": "uw-mse-camp-grades-too-broad-2026-04-30",
+      "flaggedDate": "2026-04-30",
+      "description": "'UW Materials Science Camp for High Schoolers' (University of Washington) shows eligibility.grades=['9','10','11','12'] but the actual page states: 'Must be a sophomore (10th grade) during the current academic year' — i.e. ONLY rising juniors are eligible. Current 9th, 11th, and 12th graders are explicitly out. FIX: update-array-items op to set eligibility.grades=['10'] (interpreted as 'CURRENT 10th') and prepend a scheduleNotes warning 'Sophomores only - must be in 10th grade during application year'. Also flag eligibility geographic: 'must attend high school in the greater Seattle area' (not all-WA).",
+      "affectedEntries": [
+        "UW Materials Science Camp for High Schoolers (University of Washington)"
+      ]
+    },
+    {
+      "id": "uw-yt-engineering-challenges-grades-mismatch-2026-04-30",
+      "flaggedDate": "2026-04-30",
+      "description": "'UW Youth & Teen Engineering Challenges' (University of Washington) shows eligibility.grades=['9','10','11','12'] but the actual UW Youth & Teen catalog labels 'Engineering Challenges' as 'Entering Grades 6-8'. Currently mis-routed: (a) parents searching K-8 endpoint miss it because grades=9-12 excludes them, (b) parents filtering to HS grades get a course that's actually middle-school. The HS-equivalent in the same catalog is 'Introduction to Engineering Design & Process' (rising 10-12, full-day 9am-3pm). FIX: update-array-items op on programs.json — either (a) set eligibility.grades=['6','7','8'] to correct existing entry, or (b) replace name+grades+description to point at 'Introduction to Engineering Design & Process' if HS routing was the original intent. Either way, decide which course Wayfinder is supposed to be surfacing.",
+      "affectedEntries": [
+        "UW Youth & Teen Engineering Challenges (University of Washington)"
+      ]
+    },
+    {
+      "id": "digipen-pre-college-tuition-mismatch-2026-04-30",
+      "flaggedDate": "2026-04-30",
+      "description": "'DigiPen Academy Pre-College Summer Programs' (DigiPen Institute of Technology) shows cost.amount=2000 with display '~$2,000 (early bird discount available)'. Actual page lists tuition $2,995 to $3,195 per program (varies by track). Wayfinder is UNDER by $1,000-$1,200 — parents reading the entry will be ambushed at registration. FIX: update-array-items op on programs.json — set cost = { amount: 2995, type:'paid', display:'$2,995-$3,195/program (varies by track; full tuition credited toward DigiPen Institute freshman tuition if student matriculates within 3 years)' }. Also add eligibility note: minimum age 16 + entering junior/senior year + (Game Programming track only) Algebra 2 completed.",
+      "affectedEntries": [
+        "DigiPen Academy Pre-College Summer Programs (DigiPen Institute of Technology)"
+      ]
+    },
+    {
+      "id": "best-friends-source-404-2026-04-30",
+      "flaggedDate": "2026-04-30",
+      "description": "volunteer-opportunities.json entries 'Best Friends Animal Society (Local Chapters + Sanctuary)' and 'Best Friends Animal Society Volunteer' both list _source as https://bestfriends.org/get-involved/volunteer — that URL now returns 404 (Best Friends reorganized their site in 2024). The /how-you-can-help/volunteer and /sanctuary/volunteer-our-sanctuary alternates also 404. FIX: cleanup pass should locate the new canonical volunteer landing page (likely under bestfriends.org/get-involved or bestfriends.org/how-you-can-help) and update both entries' _source. Until then, the Utah sanctuary teen-volunteer-trip claim in scheduleNotes can't be verified via the listed URL.",
+      "affectedEntries": [
+        "Best Friends Animal Society (Local Chapters + Sanctuary)",
+        "Best Friends Animal Society Volunteer"
+      ]
+    },
+    {
+      "id": "irc-source-take-action-vs-volunteer-2026-04-30",
+      "flaggedDate": "2026-04-30",
+      "description": "volunteer-opportunities.json entry 'International Rescue Committee (IRC) Youth Volunteer' lists _source as https://www.rescue.org/take-action — that URL is the IRC's ADVOCACY page (urging Congressional action on refugee policy, Sudan, asylum-seeker protections), not the volunteer portal. The correct canonical URL with the actual searchable volunteer openings is https://www.rescue.org/volunteer (currently surfaces ~69 city-specific openings with real 'Available until' deadlines). FIX: update-array-items op on volunteer-opportunities.json — set _source = 'https://www.rescue.org/volunteer' matched by name.",
+      "affectedEntries": [
+        "International Rescue Committee (IRC) Youth Volunteer"
+      ]
+    },
+    {
+      "id": "nw-harvest-kent-sodo-stale-2026-04-30",
+      "flaggedDate": "2026-04-30",
+      "description": "volunteer-opportunities.json 'Northwest Harvest Volunteer' description references 'Kent SODO warehouse' but the current Seattle-area distribution warehouse is in AUBURN (2820 B St NW, Suite 109). 'SODO' refers separately to the SODO Community Market (a retail-grocery operation, different volunteer track). Also ageMin=10 should be 9 (3rd grade). FIX: update-array-items op on volunteer-opportunities.json — set description to mention Auburn distribution + Yakima/SODO + ageMin=9.",
+      "affectedEntries": [
+        "Northwest Harvest Volunteer (Northwest Harvest)"
+      ]
+    },
+    {
+      "id": "wpz-program-name-stale-2026-04-30",
+      "flaggedDate": "2026-04-30",
+      "description": "volunteer-opportunities.json 'Woodland Park Zoo Junior Zookeeper / Teen Volunteer' uses two stale program names. The active program is 'Teen Ambassador Volunteer Program (TAVP)' — 'Junior Zookeeper' is gone and 'ZooCorps' (referenced in description) is gone too. Also stipend is described as generic 'paid stipend competitive' but the actual amount is a flat \u0000 for the summer. FIX: update-array-items op on volunteer-opportunities.json — rename to 'Woodland Park Zoo Teen Ambassador Volunteer Program', update description to remove ZooCorps/ZooU references, update _source to https://zoo.org/volunteer/teen/ (current /get-involved/volunteer/youth-volunteer-opportunities path may also be stale).",
+      "affectedEntries": [
+        "Woodland Park Zoo Junior Zookeeper / Teen Volunteer (Woodland Park Zoo)"
+      ]
+    },
+    {
+      "id": "sch-jvp-cycle-info-stale-2026-04-30",
+      "flaggedDate": "2026-04-30",
+      "description": "volunteer-opportunities.json 'Seattle Children's Hospital Junior Volunteer' howToStart says 'applications open March-April for fall'. Actual program runs THREE distinct application cycles per year (March, July, November), each locking the volunteer into a different 6-month service window. Also _source URL https://www.seattlechildrens.org/about/volunteering/ now 404s — the canonical page redirected to /giving/volunteer/, and the actual application portal is at https://seattlechildrens.vsyslive.com/. FIX: update-array-items op on volunteer-opportunities.json — replace howToStart with multi-cycle text, update _source to https://seattlechildrens.vsyslive.com/.",
+      "affectedEntries": [
+        "Seattle Children's Hospital Junior Volunteer (Seattle Children's Hospital)"
+      ]
+    },
+    {
+      "id": "psc-discovery-corps-broken-source-2026-04-30",
+      "flaggedDate": "2026-04-30",
+      "description": "volunteer-opportunities.json entry 'Discovery Corps (Pacific Science Center)' has _source pointing at https://pacificsciencecenter.org/about/careers/ — that page is the general PacSci careers/jobs page and contains NO Discovery Corps-specific information. The candidate canonical paths /discovery-corps/, /education/discovery-corps/, /education/youth-development/ all return HTTP 404, and the /education/ landing page has no Discovery Corps link. Possibilities: (a) program retired (PacSci financial pressures since 2022 forced multiple program closures); (b) URL renamed under a path we haven't probed; (c) program runs but has no public landing page (recruiting only via direct email). FIX: a future cleanup pass should email PacSci directly (info@pacificsciencecenter.org or 206-443-2001) to confirm Discovery Corps still operates and obtain the correct URL — until then the entry can't be web-verified.",
+      "affectedEntries": [
+        "Discovery Corps (Pacific Science Center)"
+      ]
+    },
+    {
+      "id": "kcls-tvp-source-stale-blogpost-2026-04-30",
+      "flaggedDate": "2026-04-30",
+      "description": "volunteer-opportunities.json entry 'KCLS Teen Volunteer Program (TVP) & Teen Advisory Boards' has _source = https://kcls.org/news/teen-volunteer-program-tvp/ — that URL still resolves (HTTP 200) BUT the page is a Nov 27, 2020 blog post that KCLS itself prefaces with a banner: 'Attention: This post is over 2 years old and the information may be out of date.' KCLS's separate /volunteering/ landing page returns 404, and there's no current canonical TVP program page surfaced from kcls.org/teens/. Direct contact still works: Librarian Rochelle Brown, rochellb@kcls.org. FIX: a future cleanup pass should email Rochelle to obtain the current TVP application portal URL + interest form — and update _source accordingly. The 5-year-old post is technically valid for historical context but is not the right canonical for an active 2026-cycle program listing.",
+      "affectedEntries": [
+        "KCLS Teen Volunteer Program (TVP) & Teen Advisory Boards"
+      ]
+    }
+  ]
+}

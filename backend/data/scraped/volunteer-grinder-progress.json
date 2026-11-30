@@ -1,0 +1,95 @@
+{
+  "lastRun": "2026-04-26T15:50:00+00:00",
+  "totalRuns": 19,
+  "totalAdded": 92,
+  "queue": [
+    {
+      "focus": "WA",
+      "target": 30,
+      "current": 32,
+      "status": "complete",
+      "metros": [
+        "Seattle",
+        "Bellevue",
+        "Tacoma",
+        "Spokane",
+        "Vancouver",
+        "Olympia"
+      ]
+    },
+    {
+      "focus": "CA",
+      "target": 15,
+      "current": 15,
+      "status": "complete",
+      "metros": [
+        "Los Angeles",
+        "San Francisco",
+        "San Diego",
+        "Sacramento"
+      ]
+    },
+    {
+      "focus": "TX",
+      "target": 12,
+      "current": 15,
+      "status": "complete",
+      "metros": [
+        "Houston",
+        "Austin",
+        "Dallas",
+        "San Antonio"
+      ]
+    },
+    {
+      "focus": "NY",
+      "target": 12,
+      "current": 12,
+      "status": "complete",
+      "metros": [
+        "New York City",
+        "Buffalo",
+        "Rochester",
+        "Albany"
+      ]
+    },
+    {
+      "focus": "MI",
+      "target": 10,
+      "current": 10,
+      "status": "complete",
+      "metros": [
+        "Detroit",
+        "Ann Arbor",
+        "Grand Rapids"
+      ]
+    },
+    {
+      "focus": "MA",
+      "target": 8,
+      "current": 8,
+      "status": "complete",
+      "metros": [
+        "Boston",
+        "Cambridge",
+        "Worcester"
+      ]
+    },
+    {
+      "focus": "national-gaps",
+      "target": 20,
+      "current": 0,
+      "status": "pending",
+      "themes": [
+        "disability services",
+        "STEM mentorship",
+        "civic engagement",
+        "cultural preservation",
+        "veterans support",
+        "refugee services",
+        "LGBTQ+ youth support",
+        "ocean/marine conservation"
+      ]
+    }
+  ]
+}
