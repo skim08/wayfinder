@@ -89,6 +89,10 @@ The harness and all three final reports, including Claude Haiku 5.5, are in [`sl
 
 Every change goes through six automatic checks before it's pushed: JavaScript and HTML syntax, a browser-simulation smoke test, link-to-route checks, a Windows script check, a backend runtime test, and ESLint for undefined variables. After a push, the site's health is checked and a failed deploy is rolled back automatically.
 
+## Where it is now
+
+Usage is early. As of November 2026 there are about 28 registered accounts, mostly people we know, 1 paying account, and single-digit active users this month.
+
 ## Who built it
 
 Wayfinder was built by Serena Kim and her father, Dan Kim. Much of the work was done on one shared computer, so the private repository's history shows a single author.
