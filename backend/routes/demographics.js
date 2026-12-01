@@ -27,7 +27,7 @@ let cacheTimestamp = 0;
 const CACHE_TTL = 30 * 60 * 1000; // 30 minutes
 
 // GitHub raw content URL for fallback when local files are missing (e.g. Render deploy)
-const GITHUB_RAW_URL = 'https://raw.githubusercontent.com/miknad1496/wayfinder/main/backend/data/scraped/ethnicity-demographics.json';
+const GITHUB_RAW_URL = 'https://raw.githubusercontent.com/skim08/wayfinder/main/backend/data/scraped/ethnicity-demographics.json';
 
 async function loadDemographicsData() {
   const now = Date.now();

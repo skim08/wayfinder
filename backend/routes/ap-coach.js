@@ -618,13 +618,13 @@ router.get('/guide/:exam', async (req, res) => {
         let triedExt = 'pdf';
         if (cfg.pdfFile) {
           try {
-            raw = await _ghFetchBuffer('https://raw.githubusercontent.com/miknad1496/wayfinder/main/backend/data/ap-study-guides/' + encodeURIComponent(cfg.pdfFile), 0);
+            raw = await _ghFetchBuffer('https://raw.githubusercontent.com/skim08/wayfinder/main/backend/data/ap-study-guides/' + encodeURIComponent(cfg.pdfFile), 0);
           } catch {}
         }
         if (!raw && cfg.file) {
           triedExt = 'docx';
           try {
-            raw = await _ghFetchBuffer('https://raw.githubusercontent.com/miknad1496/wayfinder/main/backend/data/ap-study-guides/' + encodeURIComponent(cfg.file), 0);
+            raw = await _ghFetchBuffer('https://raw.githubusercontent.com/skim08/wayfinder/main/backend/data/ap-study-guides/' + encodeURIComponent(cfg.file), 0);
           } catch {}
         }
         if (!raw) {
@@ -670,7 +670,7 @@ router.get('/guide/:exam', async (req, res) => {
     // GitHub fallback
     if (cfg.pdfFile) {
       try {
-        const buf = await _ghFetchBuffer('https://raw.githubusercontent.com/miknad1496/wayfinder/main/backend/data/ap-study-guides/' + encodeURIComponent(cfg.pdfFile), 0);
+        const buf = await _ghFetchBuffer('https://raw.githubusercontent.com/skim08/wayfinder/main/backend/data/ap-study-guides/' + encodeURIComponent(cfg.pdfFile), 0);
         res.setHeader('Content-Type', 'application/pdf');
         res.setHeader('Content-Disposition', 'attachment; filename="' + cfg.pdfFile + '"');
         try { await recordStudyGuideDownload(token); } catch (_) {}
@@ -679,7 +679,7 @@ router.get('/guide/:exam', async (req, res) => {
     }
     if (cfg.file) {
       try {
-        const buf = await _ghFetchBuffer('https://raw.githubusercontent.com/miknad1496/wayfinder/main/backend/data/ap-study-guides/' + encodeURIComponent(cfg.file), 0);
+        const buf = await _ghFetchBuffer('https://raw.githubusercontent.com/skim08/wayfinder/main/backend/data/ap-study-guides/' + encodeURIComponent(cfg.file), 0);
         res.setHeader('Content-Type', 'application/vnd.openxmlformats-officedocument.wordprocessingml.document');
         res.setHeader('Content-Disposition', 'attachment; filename="' + cfg.file + '"');
         try { await recordStudyGuideDownload(token); } catch (_) {}

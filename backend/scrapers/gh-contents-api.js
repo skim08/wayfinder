@@ -11,15 +11,15 @@
 //                 'ESMS grinder: +1 verified program', sha);
 //
 // Env:
-//   WAYFINDER_GH_TOKEN  — PAT with contents:write on miknad1496/wayfinder.
+//   WAYFINDER_GH_TOKEN  — PAT with contents:write on skim08/wayfinder.
 //                         Falls back to GITHUB_TOKEN, then GH_TOKEN.
 //   WAYFINDER_GH_BRANCH — default "main"
-//   WAYFINDER_GH_OWNER  — default "miknad1496"
+//   WAYFINDER_GH_OWNER  — default "skim08"
 //   WAYFINDER_GH_REPO   — default "wayfinder"
 
 import https from 'https';
 
-const REPO_OWNER = process.env.WAYFINDER_GH_OWNER || 'miknad1496';
+const REPO_OWNER = process.env.WAYFINDER_GH_OWNER || 'skim08';
 const REPO_NAME  = process.env.WAYFINDER_GH_REPO  || 'wayfinder';
 const BRANCH     = process.env.WAYFINDER_GH_BRANCH || 'main';
 const COMMITTER_NAME  = process.env.WAYFINDER_GH_COMMITTER_NAME  || 'Wayfinder Grinder';

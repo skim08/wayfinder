@@ -25,7 +25,7 @@ import Anthropic from '@anthropic-ai/sdk';
 import { verifyToken, canAccess } from '../services/auth.js';
 import { loadJsonFresh } from '../services/data-loader.js';
 
-const GH_RAW = 'https://raw.githubusercontent.com/miknad1496/wayfinder/main/backend';
+const GH_RAW = 'https://raw.githubusercontent.com/skim08/wayfinder/main/backend';
 
 function _fetchUrlSync(url) {
   return new Promise((resolve, reject) => {

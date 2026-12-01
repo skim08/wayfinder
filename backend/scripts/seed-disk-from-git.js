@@ -25,7 +25,7 @@ const __filename = fileURLToPath(import.meta.url);
 const __dirname = dirname(__filename);
 const DATA_DIR = join(__dirname, '..', 'data');
 
-const REPO = 'miknad1496/wayfinder';
+const REPO = 'skim08/wayfinder';
 const BRANCH = 'main';
 
 // Files that ship with code and need to land on the disk on first boot.

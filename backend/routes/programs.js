@@ -41,7 +41,7 @@ function _isUSState(code) {
 let programsCache = null;
 let cacheTimestamp = 0;
 const CACHE_TTL = 30 * 60 * 1000;
-const GITHUB_RAW_URL = 'https://raw.githubusercontent.com/miknad1496/wayfinder/main/backend/data/scraped/programs.json';
+const GITHUB_RAW_URL = 'https://raw.githubusercontent.com/skim08/wayfinder/main/backend/data/scraped/programs.json';
 
 async function loadProgramsData() {
   const now = Date.now();

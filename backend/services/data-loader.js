@@ -23,7 +23,7 @@ import fs from 'fs';
 import path from 'path';
 import https from 'https';
 
-const GH_RAW_BASE = 'https://raw.githubusercontent.com/miknad1496/wayfinder/main/backend';
+const GH_RAW_BASE = 'https://raw.githubusercontent.com/skim08/wayfinder/main/backend';
 const DEFAULT_TTL = 5 * 60 * 1000; // 5 minutes
 const _caches = new Map(); // relPath -> { data, timestamp, source }
 

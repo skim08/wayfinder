@@ -22,7 +22,7 @@ import { loadJsonFresh } from '../services/data-loader.js';
 /* === REVAMP V2: TIER-GATES K-8 ROUTES === */
 import { isFreeUser, checkAndConsumeQuota, abridgeBrowseFields, abridgeK8Plan, truncateAskResponse, filterInsightsForTier } from '../services/tier-gates.js';
 
-const GH_RAW = 'https://raw.githubusercontent.com/miknad1496/wayfinder/main/backend';
+const GH_RAW = 'https://raw.githubusercontent.com/skim08/wayfinder/main/backend';
 
 function _fetchUrlSync(url) {
   return new Promise((resolve, reject) => {

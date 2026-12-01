@@ -42,7 +42,7 @@ let internshipsCache = null;
 let cacheTimestamp = 0;
 const CACHE_TTL = 30 * 60 * 1000;
 
-const GITHUB_RAW_URL = 'https://raw.githubusercontent.com/miknad1496/wayfinder/main/backend/data/scraped/internships.json';
+const GITHUB_RAW_URL = 'https://raw.githubusercontent.com/skim08/wayfinder/main/backend/data/scraped/internships.json';
 
 async function loadInternshipsData() {
   const now = Date.now();

@@ -26,7 +26,7 @@ const router = Router();
 let scholarshipsCache = null;
 let cacheTimestamp = 0;
 const CACHE_TTL = 30 * 60 * 1000;
-const GITHUB_RAW_URL = 'https://raw.githubusercontent.com/miknad1496/wayfinder/main/backend/data/scraped/scholarships.json';
+const GITHUB_RAW_URL = 'https://raw.githubusercontent.com/skim08/wayfinder/main/backend/data/scraped/scholarships.json';
 
 async function loadScholarshipsData() {
   const now = Date.now();

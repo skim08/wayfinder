@@ -59,14 +59,24 @@ We fine-tuned Llama 3.3 70B (LoRA, on Together AI) as Wayfinder's own advisor mo
 
 The first training run under-trained (loss only fell from 2.17 to 1.59). Serena traced it to the provider's default settings and retrained at LoRA rank 64 with a 10x higher learning rate.
 
-Every version was scored on a 182-question held-out test, graded by a Claude judge:
+Both systems were scored on the same 182-question held-out test, graded by a Claude judge (Claude Sonnet 4.6):
 
 | System | Pass rate | Answers with no made-up facts |
 |---|---|---|
 | Fine-tuned Llama 3.3 70B | 48.9% | 75.8% |
 | Claude Haiku 4.5 + Wayfinder's knowledge base | 69.8% | 87.4% |
 
-So the fine-tuned model was retired, and chat now runs on Claude plus retrieval. Early training data and scripts are in `slm-training/`; the final training set and evaluation harness were kept outside this repository.
+So the fine-tuned model was retired, and chat now runs on Claude plus retrieval.
+
+What this comparison does and doesn't show:
+
+- **It compares two whole systems, not two models.** The fine-tuned model was tested on its own, without retrieval. Haiku was tested through the full chat pipeline, with retrieval. The question we needed answered was which system to ship, not which model is smarter.
+- **65 of the fine-tuned model's 182 answers hit the 1,024-token cap** and were cut off, against 1 for Haiku. Some of its failures come from that, not only from what it knew.
+- **69.8% is the last of six Haiku runs, which ranged from 62.6% to 69.8%.** Run-to-run noise is about ±4 points. The fine-tuned model was run once. Even at Haiku's lowest run, the gap is about 14 points.
+- **The judge is a Claude model grading a Claude model**, which may favor Claude's style. Both scores come from that judge.
+- **Neither system met our own bar of 95% answers with no made-up facts.** So the chat pipeline also logs any figure in an answer that didn't come from the retrieved material.
+
+The harness and all three final reports, including Claude Haiku 5.5, are in [`slm-eval/`](slm-eval/). Early training data and scripts are in `slm-training/`. The final training set and the 182 test questions are not in this repository.
 
 ### Safety and privacy
 

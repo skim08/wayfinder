@@ -18,7 +18,7 @@ import https from 'https';
 import { fileURLToPath } from 'url';
 import { loadJsonFresh } from '../services/data-loader.js';
 
-const GH_RAW = 'https://raw.githubusercontent.com/miknad1496/wayfinder/main/backend';
+const GH_RAW = 'https://raw.githubusercontent.com/skim08/wayfinder/main/backend';
 
 function _fetchUrl(url) {
   return new Promise((resolve, reject) => {

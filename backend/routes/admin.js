@@ -1005,7 +1005,7 @@ router.all('/grinder-write', async (req, res) => {
       return res.status(400).json({ error: 'body must include { operations:[...], message:"..." }' });
     }
 
-    const owner = process.env.WAYFINDER_GH_OWNER || 'miknad1496';
+    const owner = process.env.WAYFINDER_GH_OWNER || 'skim08';
     const repoName = process.env.WAYFINDER_GH_REPO || 'wayfinder';
     const branch = process.env.WAYFINDER_GH_BRANCH || 'main';
     const ghToken = process.env.WAYFINDER_GH_TOKEN || process.env.GITHUB_TOKEN || process.env.GH_TOKEN;
