@@ -76,7 +76,7 @@ What this comparison does and doesn't show:
 - **The judge is a Claude model grading a Claude model**, which may favor Claude's style. Both scores come from that judge.
 - **Neither system met our own bar of 95% answers with no made-up facts.** So the chat pipeline also logs any figure in an answer that didn't come from the retrieved material.
 
-The harness and all three final reports, including Claude Haiku 5.5, are in [`slm-eval/`](slm-eval/). Early training data and scripts are in `slm-training/`. The final training set and the 182 test questions are not in this repository.
+The 182 test questions, the harness and all three final reports, including Claude Haiku 5.5, are in [`slm-eval/`](slm-eval/). Early training data and scripts are in `slm-training/`. The final training set is not in this repository.
 
 ### Safety and privacy
 

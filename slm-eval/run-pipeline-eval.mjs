@@ -23,7 +23,7 @@ import path from 'path';
 import { fileURLToPath } from 'url';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
-const EVAL_DIR = path.join(HERE, '..', 'training-data', 'v2.1-eval');
+const EVAL_DIR = path.join(HERE, 'eval-set');
 const BACKEND = path.join(HERE, '..', 'backend');
 
 const args = process.argv.slice(2);

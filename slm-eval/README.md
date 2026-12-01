@@ -1,4 +1,4 @@
-> **In this repository:** the harness scripts and the three final reports in `results/`. The 182 held-out questions (`../training-data/v2.1-eval/` in the scripts) are not included, so the scripts won't run as-is. `<together-account>` replaces the Together AI account name.
+> **In this repository:** the 182 held-out questions in `eval-set/`, the harness scripts, and the three final reports in `results/`. `<together-account>` replaces the Together AI account name.
 >
 > | Report | System tested | How |
 > |---|---|---|
@@ -9,7 +9,7 @@
 # Wayfinder SLM v2.1 -- Eval Harness
 
 Measures the fine-tuned SLM against the 182-pair held-out eval set
-(`../training-data/v2.1-eval/`). These pairs were NEVER in the training
+(`eval-set/`). These pairs were NEVER in the training
 corpus, so the score is an honest out-of-sample read.
 
 Everything lives in one file: **`run-eval.py`**.

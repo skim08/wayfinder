@@ -2,7 +2,7 @@
 """
 run-eval.py -- Wayfinder SLM v2.1 held-out evaluation harness.
 
-Runs the 182-pair held-out eval set (../training-data/v2.1-eval/) against the
+Runs the 182-pair held-out eval set (eval-set/) against the
 fine-tuned SLM, grades each response with a Claude judge, and prints the
 production-readiness scorecard from V2.1-PLAN.md.
 
@@ -48,7 +48,7 @@ from getpass import getpass
 
 SCRIPT_DIR  = os.path.dirname(os.path.abspath(__file__))
 SLM_V2_DIR  = os.path.dirname(SCRIPT_DIR)
-EVAL_DIR    = os.path.join(SLM_V2_DIR, "training-data", "v2.1-eval")
+EVAL_DIR    = os.path.join(SCRIPT_DIR, "eval-set")
 CONFIG_FILE = os.path.join(SCRIPT_DIR, "eval-config.txt")
 RESULTS_DIR = os.path.join(SCRIPT_DIR, "results")
 

@@ -38,7 +38,7 @@ from getpass import getpass
 
 SCRIPT_DIR  = os.path.dirname(os.path.abspath(__file__))
 SLM_V2_DIR  = os.path.dirname(SCRIPT_DIR)
-EVAL_DIR    = os.path.join(SLM_V2_DIR, "training-data", "v2.1-eval")
+EVAL_DIR    = os.path.join(SCRIPT_DIR, "eval-set")
 CONFIG_FILE = os.path.join(SCRIPT_DIR, "eval-config.txt")
 RESULTS_DIR = os.path.join(SCRIPT_DIR, "results")
 
