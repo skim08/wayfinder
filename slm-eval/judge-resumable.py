@@ -23,11 +23,11 @@ ap.add_argument("raw")
 ap.add_argument("--judge-model", default=RE.JUDGE_MODEL_DEFAULT)
 ap.add_argument("--workers", type=int, default=8)
 ap.add_argument("--budget", type=float, default=150.0, help="seconds before stopping (resumable)")
-ap.add_argument("--approved-spend", action="store_true", help="required: confirms Dan approved this paid run")
+ap.add_argument("--approved-spend", action="store_true", help="required: confirms the account owner approved this paid run")
 a = ap.parse_args()
-# 2026-10-16 SPEND GUARD: judging bills Dan's Anthropic account (about $3-4 per 182 pairs).
+# 2026-10-16 SPEND GUARD: judging bills the API key owner's Anthropic account (about $3-4 per 182 pairs).
 if not a.approved_spend:
-    sys.exit("REFUSING TO RUN: judging calls the Anthropic API on Dan's account (about $3-4 per full run). Get Dan's explicit OK, then add --approved-spend.")
+    sys.exit("REFUSING TO RUN: judging calls the paid Anthropic API (about $3-4 per full run). Confirm the spend with the account owner, then add --approved-spend.")
 
 key = os.environ.get("ANTHROPIC_API_KEY")
 if not key:

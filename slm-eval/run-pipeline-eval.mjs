@@ -34,11 +34,11 @@ const CONC = parseInt(arg('concurrency', '4'), 10);
 const LIMIT = arg('limit') ? parseInt(arg('limit'), 10) : null;
 const PLAN = arg('plan', 'pro');
 const ONLY = arg('only', null); // substring filter on pair id, for smoke tests
-// 2026-10-16 SPEND GUARD: every run bills Dan's Anthropic account (about $4-5 per full
-// Haiku 4.5 run). Never run without his explicit OK for that run.
+// 2026-10-16 SPEND GUARD: every run bills the API key owner's Anthropic account (about $4-5 per full
+// Haiku 4.5 run). Never run without the account owner's explicit OK for that run.
 if (!args.includes('--approved-spend')) {
-  console.error('REFUSING TO RUN: this calls the Anthropic API on Dan\'s account (about $4-5 per full Haiku 4.5 run, plus about $3-4 for judging).');
-  console.error('Get Dan\'s explicit OK for this run, then add --approved-spend.');
+  console.error('REFUSING TO RUN: this calls the paid Anthropic API (about $4-5 per full Haiku 4.5 run, plus about $3-4 for judging).');
+  console.error('Confirm the spend with the account owner, then add --approved-spend.');
   process.exit(2);
 }
 if (arg('model')) { process.env.CLAUDE_MODEL_HAIKU = arg('model'); process.env.CLAUDE_MODEL_ADVISOR = arg('model'); }
