@@ -32,7 +32,7 @@ The free plan covers chat and previews of most tools. The paid tools (Essay Revi
 
 **Curated databases**
 - **Internships, Scholarships, Programs, Summer Camps (K-8) and Volunteer**, each with filters (state, field, US or international, cost, format and more).
-- Entries marked verified were checked one at a time against the provider's own page and link to it.
+- Entries marked verified were researched against the provider's own page with AI-assisted research, and link to it.
 
 ## How it's built
 
@@ -93,7 +93,7 @@ Every change goes through six automatic checks before it's pushed: JavaScript an
 
 Wayfinder was built by Serena Kim and her father, Dan Kim. Much of the work was done on one shared computer, so the private repository's history shows a single author.
 
-- **Serena:** training and evaluation of Wayfinder's fine-tuned model (training data, adversarial and multi-turn examples, the held-out test, iterative refinement), prompt engineering, graphic design, front-end and UI code, and features including David, the Essay Reviewer and the AP Exam Coach. Day-to-day development since November 2026.
+- **Serena:** training and evaluation of Wayfinder's fine-tuned model (training data, adversarial and multi-turn examples, the held-out test, iterative refinement), prompt engineering, graphic design, front-end and UI code, and features including David, the Essay Reviewer and the AP Exam Coach. Day-to-day development since fall 2026.
 - **Dan:** backend infrastructure, deployment and automation.
 
 ## Running it locally
