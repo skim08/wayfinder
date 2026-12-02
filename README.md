@@ -64,7 +64,7 @@ Both systems were scored on the same 182-question held-out test, graded by a Cla
 | System | Pass rate | Answers with no made-up facts |
 |---|---|---|
 | Fine-tuned Llama 3.3 70B | 48.9% | 75.8% |
-| Claude Haiku 4.5 + Wayfinder's knowledge base | 69.8% | 87.4% |
+| Claude Haiku 4.5 + Wayfinder's knowledge base | 62.6–69.8% (6 runs) | 87.4% (final run) |
 
 So the fine-tuned model was retired, and chat now runs on Claude plus retrieval.
 
@@ -72,7 +72,7 @@ What this comparison does and doesn't show:
 
 - **It compares two whole systems, not two models.** The fine-tuned model was tested on its own, without retrieval. Haiku was tested through the full chat pipeline, with retrieval. The question we needed answered was which system to ship, not which model is smarter.
 - **65 of the fine-tuned model's 182 answers hit the 1,024-token cap** and were cut off, against 1 for Haiku. Some of its failures come from that, not only from what it knew.
-- **69.8% is the last of six Haiku runs, which ranged from 62.6% to 69.8%.** Run-to-run noise is about ±4 points. The fine-tuned model was run once. Even at Haiku's lowest run, the gap is about 14 points.
+- **Haiku was run six times and scored 62.6% to 69.8%; the final run was the highest.** Run-to-run noise is about ±4 points. The fine-tuned model was run once. Even at Haiku's lowest run, the gap is about 14 points. The 87.4% is from the final run.
 - **The judge is a Claude model grading a Claude model**, which may favor Claude's style. Both scores come from that judge.
 - **Neither system met our own bar of 95% answers with no made-up facts.** So the chat pipeline also logs any figure in an answer that didn't come from the retrieved material.
 
